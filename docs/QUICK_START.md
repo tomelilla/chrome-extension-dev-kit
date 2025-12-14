@@ -10,8 +10,8 @@
 UI Kit 採用 No-Build 架構，無需安裝步驟，直接複製到您的專案中即可使用。
 
 ```bash
-# 複製 UI Kit 到您的專案目錄
-cp -r chrome-extension-ui-kit /path/to/your/project/
+# 複製 Dev Kit 到您的專案目錄
+cp -r chrome-extension-dev-kit /path/to/your/project/
 ```
 
 ### ⚠️ 重要提示：CORS 問題
@@ -22,11 +22,11 @@ cp -r chrome-extension-ui-kit /path/to/your/project/
 
 ```bash
 # 方法 1: 使用內建腳本（推薦）
-cd chrome-extension-ui-kit
+cd chrome-extension-dev-kit
 ./serve.sh
 
 # 方法 2: 使用 Python
-cd chrome-extension-ui-kit
+cd chrome-extension-dev-kit
 python3 -m http.server 8000
 
 # 然後在瀏覽器中打開
@@ -59,8 +59,9 @@ python3 -m http.server 8000
 
 ```javascript
 // app.js
-import { html, render, useState } from '../chrome-extension-ui-kit/src/hooks/ui-base.js';
-import { Button, Input, Switch } from '../chrome-extension-ui-kit/src/components/index.js';
+import { html, render, useState } from '../chrome-extension-dev-kit/src/hooks/ui-base.js';
+import { Button, Input, Switch } from '../chrome-extension-dev-kit/src/components/index.js';
+import { storage } from '../chrome-extension-dev-kit/src/utils/index.js';
 
 function App() {
     const [count, setCount] = useState(0);

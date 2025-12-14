@@ -1,10 +1,11 @@
-# Chrome Extension UI Kit
+# Chrome Extension Dev Kit
 
 > **Author**: GeminiCLI exp-1206  
 > **Version**: 1.0.0  
 > **Last Updated**: 2025-12-14
 
-一個基於 Preact + HTM + Tailwind CSS 的 Chrome Extension UI 組件庫，遵循 No-Build 架構。
+一個基於 Preact + HTM + Tailwind CSS 的 Chrome Extension 全方位開發套件 (Dev Kit)。
+不僅提供豐富的 UI 組件，還包含 Storage、I18n 等通用開發工具，遵循 No-Build 架構。
 
 ## 📦 特性
 
@@ -18,7 +19,8 @@
 ## 📁 目錄結構
 
 ```
-chrome-extension-ui-kit/
+```
+chrome-extension-dev-kit/
 ├── README.md
 ├── package.json
 ├── src/
@@ -36,8 +38,9 @@ chrome-extension-ui-kit/
 │   │   └── ui-base.js      # Preact hooks
 │   ├── theme/
 │   │   └── theme.js        # 主題設定
-│   └── utils/
-│       └── ...             # 工具函數
+│   └── utils/              # 通用工具
+│       ├── storage.js      # 儲存工具 (Web/Ext 兼容)
+│       └── i18n.js         # 國際化工具 (Web/Ext 兼容)
 ├── demo/
 │   └── demo.html           # 組件展示頁面
 └── docs/
@@ -50,15 +53,16 @@ chrome-extension-ui-kit/
 
 ```bash
 # 複製到您的專案中
-cp -r chrome-extension-ui-kit /path/to/your/project/
+cp -r chrome-extension-dev-kit /path/to/your/project/
 ```
 
 ### 使用
 
 ```javascript
 // 在您的 HTML 中引入
-import { Button, Input, Dialog } from '/chrome-extension-ui-kit/src/components/index.js';
-import { html } from '/chrome-extension-ui-kit/src/hooks/ui-base.js';
+import { Button, Input, Dialog } from '/chrome-extension-dev-kit/src/components/index.js';
+import { html } from '/chrome-extension-dev-kit/src/hooks/ui-base.js';
+import { storage } from '/chrome-extension-dev-kit/src/utils/index.js';
 
 // 使用組件
 function App() {
@@ -77,11 +81,12 @@ function App() {
 
 ```bash
 # 方法 1: 使用內建腳本（推薦）
-cd chrome-extension-ui-kit
-./serve.sh
+cd chrome-extension-dev-kit
+./serve.sh         # 預設 Port 8000
+./serve.sh 8081    # 指定 Port
 
 # 方法 2: 使用 Python 手動啟動
-cd chrome-extension-ui-kit
+cd chrome-extension-dev-kit
 python3 -m http.server 8000
 
 # 然後在瀏覽器中打開

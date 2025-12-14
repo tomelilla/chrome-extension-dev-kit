@@ -1,5 +1,5 @@
 {
-  "name": "@gingerlive/chrome-extension-ui-kit",
+  "name": "@gingerlive/chrome-extension-dev-kit",
   "version": "1.0.0",
   "description": "A No-Build UI Kit for Chrome Extensions using Preact + HTM + Tailwind CSS",
   "type": "module",
