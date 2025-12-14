@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Chrome Extension UI Kit - Demo</title>
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom CSS Variables */
+        :root {
+            --color-primary: #3b82f6;
+            --color-primary-hover: #2563eb;
+            --color-success: #22c55e;
+            --color-danger: #ef4444;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <div id="app"></div>
+
+    <script type="module">
+        import { html, render, useState } from '../src/hooks/ui-base.js';
+        import {
+            Button, ButtonGroup, Input, Textarea, Switch,
+            Slider, Select, Option, Dialog, Spinner, LoadingOverlay,
+            Card, Divider, Alert, ToastContainer, toast, Popover,
+            Radio, RadioGroup, Checkbox, DropZone, ColorPalette, Icons, Icon
+        } from '../src/components/index.js';
+        import theme from '../src/theme/theme.js';
+
+        // 注入主題
+        theme.injectTheme();
+
+        function Demo() {
+            // State for interactive components
+            const [inputValue, setInputValue] = useState('');
+            const [textareaValue, setTextareaValue] = useState('');
+            const [switchChecked, setSwitchChecked] = useState(false);
+            const [count, setCount] = useState(0);
+
+            // New components state
+            const [sliderValue, setSliderValue] = useState(50);
+            const [selectValue, setSelectValue] = useState('');
+            const [dialogOpen, setDialogOpen] = useState(false);
+            const [loading, setLoading] = useState(false);
+            const [radioValue, setRadioValue] = useState('opt1');
+            const [checkedKeys, setCheckedKeys] = useState({ c1: true, c2: false });
+            const [color, setColor] = useState('#3B82F6');
+
+            return html`
+                <${ToastContainer} />
+                <div class="container mx-auto px-4 py-8 max-w-6xl">
+                    <!-- Header -->
+                    <header class="mb-12 text-center">
+                        <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                            Chrome Extension UI Kit
+                        </h1>
+                        <p class="text-gray-600">
+                            基於 Preact + HTM + Tailwind CSS 的 No-Build UI 組件庫
+                        </p>
+                        <div class="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded">v1.0.0</span>
+                            <span>•</span>
+                            <span>Author: GeminiCLI exp-1206</span>
+                        </div>
+                    </header>
+
+                    <!-- Button Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Button 按鈕</h2>
+
+                        <div class="space-y-6">
+                            <!-- Variants -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Variants (變體)</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <${Button} variant="primary" onClick=${() => alert('Primary!')}>Primary</${Button}>
+                                    <${Button} variant="secondary">Secondary</${Button}>
+                                    <${Button} variant="success">Success</${Button}>
+                                    <${Button} variant="danger">Danger</${Button}>
+                                    <${Button} variant="ghost">Ghost</${Button}>
+                                    <${Button} variant="text">Text</${Button}>
+                                </div>
+                            </div>
+
+                            <!-- Outline -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Outline (外框)</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <${Button} variant="primary" outline=${true}>Primary</${Button}>
+                                    <${Button} variant="success" outline=${true}>Success</${Button}>
+                                    <${Button} variant="danger" outline=${true}>Danger</${Button}>
+                                </div>
+                            </div>
+
+                            <!-- Sizes -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Sizes (大小)</h3>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <${Button} size="sm">Small</${Button}>
+                                    <${Button} size="md">Medium</${Button}>
+                                    <${Button} size="lg">Large</${Button}>
+                                </div>
+                            </div>
+
+                            <!-- Circle -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Circle (圓形)</h3>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <${Button} circle=${true} size="sm" title="Small">S</${Button}>
+                                    <${Button} circle=${true} size="md" title="Medium">M</${Button}>
+                                    <${Button} circle=${true} size="lg" title="Large">L</${Button}>
+                                </div>
+                            </div>
+
+                            <!-- Button Group -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Button Group (按鈕組)</h3>
+                                <${ButtonGroup}>
+                                    <${Button} variant="secondary">Left</${Button}>
+                                    <${Button} variant="secondary">Middle</${Button}>
+                                    <${Button} variant="secondary">Right</${Button}>
+                                </${ButtonGroup}>
+                            </div>
+
+                            <!-- Interactive Counter -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Interactive (互動)</h3>
+                                <div class="flex items-center gap-3">
+                                    <${Button} onClick=${() => setCount(count - 1)}>-</${Button}>
+                                    <span class="text-2xl font-mono font-bold text-gray-700 min-w-[60px] text-center">${count}</span>
+                                    <${Button} onClick=${() => setCount(count + 1)}>+</${Button}>
+                                    <${Button} variant="secondary" onClick=${() => setCount(0)}>Reset</${Button}>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Input Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Input 輸入框</h2>
+
+                        <div class="space-y-4 max-w-md">
+                            <${Input}
+                                label="Basic Input"
+                                placeholder="Enter text..."
+                                value=${inputValue}
+                                onChange=${setInputValue}
+                            />
+
+                            <${Input}
+                                label="With Suffix"
+                                type="number"
+                                placeholder="100"
+                                inputSuffix="px"
+                            />
+
+                            <${Input}
+                                label="Clearable"
+                                placeholder="Type something..."
+                                clearable=${true}
+                                value=${inputValue}
+                                onChange=${setInputValue}
+                            />
+
+                            <${Input}
+                                label="Error State"
+                                placeholder="Invalid input"
+                                error="This field is required"
+                            />
+
+                            <div class="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
+                                <p class="text-sm text-gray-600">Current Value: <code class="font-mono bg-white px-2 py-1 rounded">${inputValue || '(empty)'}</code></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Textarea Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Textarea 文字區域</h2>
+
+                        <div class="space-y-4 max-w-md">
+                            <${Textarea}
+                                label="Basic Textarea"
+                                placeholder="Enter your message..."
+                                value=${textareaValue}
+                                onChange=${setTextareaValue}
+                                rows=${4}
+                            />
+
+                            <${Textarea}
+                                label="No Resize"
+                                placeholder="This textarea cannot be resized"
+                                resize="none"
+                                rows=${3}
+                            />
+
+                            <div class="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
+                                <p class="text-sm text-gray-600">Character Count: <code class="font-mono bg-white px-2 py-1 rounded">${textareaValue.length}</code></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Switch Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Switch 開關</h2>
+
+                        <div class="flex flex-col gap-4">
+                            <${Switch}
+                                checked=${switchChecked}
+                                onChange=${(e) => setSwitchChecked(e.target.checked)}
+                            >
+                                Enable notifications
+                            </${Switch}>
+
+                            <div class="flex flex-wrap gap-6 items-center">
+                                <${Switch}
+                                    checked=${true}
+                                    size="sm"
+                                >
+                                    Small switch
+                                </${Switch}>
+
+                                <${Switch}
+                                    checked=${false}
+                                    size="lg"
+                                >
+                                    Large switch
+                                </${Switch}>
+                            </div>
+
+                            <div class="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
+                                <p class="text-sm text-gray-600">Switch State: <code class="font-mono bg-white px-2 py-1 rounded">${switchChecked ? 'ON' : 'OFF'}</code></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Slider Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Slider 滑桿</h2>
+
+                        <div class="space-y-6 max-w-md">
+                            <${Slider}
+                                label="Quality"
+                                value=${sliderValue}
+                                onChange=${setSliderValue}
+                                valueFormat="{value}%"
+                            />
+
+                            <${Slider}
+                                label="Width"
+                                value=${200}
+                                min=${100}
+                                max=${500}
+                                step=${10}
+                                valueFormat="{value}px"
+                            />
+
+                            <${Slider}
+                                label="Small Slider"
+                                value=${75}
+                                size="sm"
+                            />
+                        </div>
+                    </section>
+
+                    <!-- Select Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Select 下拉選單</h2>
+
+                        <div class="space-y-4 max-w-md">
+                            <${Select}
+                                label="Choose a fruit"
+                                value=${selectValue}
+                                onChange=${setSelectValue}
+                                placeholder="Select a fruit..."
+                            >
+                                <${Option} value="apple">Apple 🍎</${Option}>
+                                <${Option} value="banana">Banana 🍌</${Option}>
+                                <${Option} value="orange">Orange 🍊</${Option}>
+                                <${Option} value="grape">Grape 🍇</${Option}>
+                            </${Select}>
+
+                            <${Select}
+                                label="Size"
+                                size="sm"
+                            >
+                                <${Option} value="sm">Small</${Option}>
+                                <${Option} value="md">Medium</${Option}>
+                                <${Option} value="lg">Large</${Option}>
+                            </${Select}>
+
+                            <div class="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
+                                <p class="text-sm text-gray-600">Selected: <code class="font-mono bg-white px-2 py-1 rounded">${selectValue || '(none)'}</code></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Radio Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Radio 單選按鈕</h2>
+
+                        <div class="space-y-6 max-w-md">
+                            <${RadioGroup}
+                                label="Choose an option"
+                                value=${radioValue}
+                                onChange=${setRadioValue}
+                                name="demo-radio"
+                                options=${[
+                    { label: 'Option 1', value: 'opt1' },
+                    { label: 'Option 2', value: 'opt2' },
+                    { label: 'Option 3 (Disabled)', value: 'opt3', disabled: true }
+                ]}
+                            />
+
+                            <${Divider} />
+
+                            <${RadioGroup}
+                                label="Inline Radio Group"
+                                value=${radioValue}
+                                onChange=${setRadioValue}
+                                inline=${true}
+                            >
+                                <${Radio} value="opt1">Option 1</${Radio}>
+                                <${Radio} value="opt2">Option 2</${Radio}>
+                            </${RadioGroup}>
+
+                             <div class="mt-4 p-3 bg-gray-50 rounded border border-gray-200">
+                                <p class="text-sm text-gray-600">Selected Radio: <code class="font-mono bg-white px-2 py-1 rounded">${radioValue}</code></p>
+                            </div>
+
+                            <${Divider} label="Checkbox" />
+
+                            <div class="flex flex-col gap-3">
+                                <${Checkbox}
+                                    label="Checkbox 1"
+                                    checked=${checkedKeys.c1}
+                                    onChange=${(v) => setCheckedKeys({ ...checkedKeys, c1: v })}
+                                />
+                                <${Checkbox}
+                                    label="Checkbox 2 (Disabled)"
+                                    checked=${false}
+                                    disabled=${true}
+                                />
+                                <${Checkbox}
+                                    label="Checkbox 3 (Indeterminate)"
+                                    checked=${true}
+                                    indeterminate=${true}
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Media Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Media 媒體組件</h2>
+
+                        <div class="space-y-8">
+                            <!-- ColorPalette Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">ColorPalette (顏色選擇)</h3>
+                                <${ColorPalette}
+                                    selectedColor=${color}
+                                    onChange=${setColor}
+                                />
+                                <div class="mt-4 p-3 bg-gray-50 rounded border border-gray-200 w-fit">
+                                    <p class="text-sm text-gray-600 flex items-center gap-2">
+                                        Selected Color:
+                                        <span class="w-4 h-4 rounded-full border border-gray-200" style="background-color: ${color}"></span>
+                                        <code class="font-mono bg-white px-2 py-1 rounded">${color}</code>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <${Divider} />
+
+                            <!-- DropZone Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">DropZone (檔案上傳)</h3>
+                                <div class="max-w-xl">
+                                    <${DropZone}
+                                        onFileSelect=${(file) => toast.success(`Selected file: ${file.name}`)}
+                                        accept="image/*"
+                                        title="Upload Image"
+                                        subtitle="Supports JPG, PNG, WEBP"
+                                    />
+                                </div>
+                            </div>
+
+                            <${Divider} />
+
+                            <!-- Icons Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Icons (統一款式)</h3>
+                                <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4">
+                                    ${Object.keys(Icons).map(name => html`
+                                        <div class="flex flex-col items-center gap-2 p-3 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200 transition-colors" title=${name}>
+                                            <${Icon} name=${name} size=${24} class="text-gray-600" />
+                                            <span class="text-xs text-gray-400 truncate w-full text-center">${name}</span>
+                                        </div>
+                                    `)}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Dialog & Spinner Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Dialog & Spinner 對話框 & 載入動畫</h2>
+
+                        <div class="space-y-6">
+                            <!-- Dialog Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Dialog</h3>
+                                <${Button} onClick=${() => setDialogOpen(true)}>
+                                    Open Dialog
+                                </${Button}>
+
+                                <${Dialog}
+                                    isOpen=${dialogOpen}
+                                    onClose=${() => setDialogOpen(false)}
+                                    title="Welcome"
+                                    icon="👋"
+                                    size="md"
+                                >
+                                    <p class="text-gray-600">
+                                        This is a dialog component. You can put any content here!
+                                    </p>
+                                    <p class="text-gray-600 mt-2">
+                                        Click outside or press the close button to dismiss.
+                                    </p>
+                                </${Dialog}>
+                            </div>
+
+                            <${Divider} label="Divider" />
+
+                            <!-- Spinner Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Spinner</h3>
+                                <div class="flex flex-wrap gap-6">
+                                    <${Spinner} size="sm" />
+                                    <${Spinner} size="md" label="Loading..." />
+                                    <${Spinner} size="lg" variant="primary" />
+                                </div>
+
+                                <div class="mt-4">
+                                    <${Button} onClick=${() => { setLoading(true); setTimeout(() => setLoading(false), 2000); }}>
+                                        Show Loading Overlay (2s)
+                                    </${Button}>
+                                    <${LoadingOverlay} isLoading=${loading} label="Please wait..." />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Alert & Toast Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Alert & Toast 提示 & 通知</h2>
+
+                        <div class="space-y-8">
+                            <!-- Alert Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Alert (靜態提示)</h3>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-3">
+                                        <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Soft Style (Default)</h4>
+                                        <${Alert} title="Info - Soft" variant="primary">
+                                            This is a standard soft alert.
+                                        </${Alert}>
+                                        <${Alert} title="Success - Soft" variant="success">
+                                            Action completed successfully.
+                                        </${Alert}>
+                                         <${Alert} title="Warning - Soft" variant="warning">
+                                            Check your input.
+                                        </${Alert}>
+                                        <${Alert} title="Error - Soft" variant="danger">
+                                            System error occurred.
+                                        </${Alert}>
+                                    </div>
+
+                                    <div class="space-y-3">
+                                        <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Outline Style</h4>
+                                        <${Alert} styleType="outline" title="Info - Outline" variant="primary">
+                                            This is an outline style alert (Like Toast).
+                                        </${Alert}>
+                                        <${Alert} styleType="outline" title="Success - Outline" variant="success">
+                                            Looks cleaner on white backgrounds.
+                                        </${Alert}>
+                                         <${Alert} styleType="outline" title="Warning - Outline" variant="warning">
+                                            Attention needed here.
+                                        </${Alert}>
+                                        <${Alert} styleType="outline" title="Error - Outline" variant="danger">
+                                            Critical failure.
+                                        </${Alert}>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                     <${Alert} variant="neutral" closable=${true} onClose=${() => console.log('Closed')}>
+                                        This is a closable neutral alert without title.
+                                    </${Alert}>
+                                </div>
+                            </div>
+
+                            <${Divider} />
+
+                            <!-- Popover Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Popover (氣泡彈出)</h3>
+                                <div class="flex gap-4">
+                                    <${Popover}
+                                        position="top"
+                                        content=${html`<p class="text-sm text-gray-600 w-48">This is a popover content appearing on top.</p>`}
+                                        trigger=${html`<${Button} variant="secondary">Top Popover</${Button}>`}
+                                    />
+
+                                    <${Popover}
+                                        position="bottom"
+                                        content=${html`
+                                            <div class="flex flex-col gap-2">
+                                                <h4 class="font-bold text-sm">Rich Content</h4>
+                                                <p class="text-xs text-gray-500">You can put anything here.</p>
+                                                <${Button} size="sm" class="w-full">Action</${Button}>
+                                            </div>
+                                        `}
+                                        trigger=${html`<${Button}>Bottom Popover</${Button}>`}
+                                    />
+                                </div>
+                            </div>
+
+                            <${Divider} />
+
+                            <!-- Toast Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Toast (浮動通知)</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <${Button} onClick=${() => toast.info('This is an info message')}>
+                                        Show Info
+                                    </${Button}>
+
+                                    <${Button} variant="success" onClick=${() => toast.success('Saved successfully!')}>
+                                        Show Success
+                                    </${Button}>
+
+                                    <${Button} variant="danger" onClick=${() => toast.error('An error occurred!')}>
+                                        Show Error
+                                    </${Button}>
+
+                                    <${Button} variant="secondary" onClick=${() => toast.warning('Warning: Check your input', 5000)}>
+                                        Show Warning (5s)
+                                    </${Button}>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Card & Divider Section -->
+                    <section class="mb-12 bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Card & Divider 卡片 & 分隔線</h2>
+
+                        <div class="space-y-6">
+                            <!-- Card Demo -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <${Card} title="Basic Card" variant="shadow">
+                                    <p class="text-gray-600">This is a basic card with shadow.</p>
+                                </${Card}>
+
+                                <${Card} title="Bordered Card" variant="bordered" hoverable=${true}>
+                                    <p class="text-gray-600">This card has a border and hover effect.</p>
+                                </${Card}>
+
+                                <${Card}
+                                    title="Card with Footer"
+                                    footer=${html`
+                                        <div class="flex justify-end gap-2">
+                                            <${Button} variant="ghost" size="sm">Cancel</${Button}>
+                                            <${Button} size="sm">Save</${Button}>
+                                        </div>
+                                    `}
+                                >
+                                    <p class="text-gray-600">This card has a custom footer.</p>
+                                </${Card}>
+                            </div>
+
+                            <${Divider} />
+
+                            <!-- Divider Demo -->
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-600 mb-3">Divider Variants</h3>
+                                <div class="space-y-4">
+                                    <${Divider} />
+                                    <${Divider} label="With Label" />
+                                    <div class="flex items-center gap-4 h-12">
+                                        <span>Left</span>
+                                        <${Divider} orientation="vertical" />
+                                        <span>Right</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Footer -->
+                    <footer class="text-center text-gray-500 text-sm mt-16 pb-8">
+                        <p>✅ 已完成 10 個組件 | 更多組件開發中... 🚀</p>
+                    </footer>
+                </div>
+            `;
+        }
+
+        // Render the app
+        render(html`<${Demo} />`, document.getElementById('app'));
+    </script>
+</body>
+
+</html>
