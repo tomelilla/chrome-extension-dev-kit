@@ -207,6 +207,48 @@ render(html`<${App} />`, document.getElementById('app'));
 <${Switch} size="lg" checked=${true}>Large</${Switch}>
 ```
 
+### Form Control 表單控制
+
+```javascript
+// Select 下拉選單
+<${Select} value=${fruit} onChange=${setFruit}>
+    <${Option} value="apple">Apple</${Option}>
+    <${Option} value="banana">Banana</${Option}>
+</${Select}>
+
+// Slider 滑桿
+<${Slider} value=${volume} onChange=${setVolume} min=${0} max=${100} />
+
+// RadioGroup 單選
+<${RadioGroup}
+    label="Choose Plan"
+    value=${plan}
+    onChange=${setPlan}
+    options=${[{ label: 'Free', value: 'free' }, { label: 'Pro', value: 'pro' }]}
+/>
+
+// Checkbox 复選
+<${Checkbox} checked=${agreed} onChange=${setAgreed} label="I agree" />
+```
+
+### Feedback & Media
+
+```javascript
+// Alert 警告提示
+<${Alert} variant="warning" title="Note">
+    Please save your changes.
+</${Alert}>
+
+// Toast 浮動通知 (需先掛載 ToastContainer)
+<${Button} onClick=${() => toast.success('Saved!')}>Save</${Button}>
+
+// Icons 圖示
+<${Icon} name="Check" size=${16} />
+
+// DropZone 檔案上傳
+<${DropZone} onFileSelect=${handleUpload} accept="image/*" />
+```
+
 ## 🎨 主題自訂
 
 您可以透過 CSS 變數自訂主題色彩：

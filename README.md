@@ -91,34 +91,36 @@ python3 -m http.server 8000
 ## 📚 組件列表
 
 ### Base Components (基礎組件)
-- `Button` - 按鈕
-- `Input` - 輸入框
+- `Button` - 按鈕 (Simple, Group, Sizes)
+- `Input` - 輸入框 (Text, Number, Addons)
 - `Textarea` - 文字區域
 - `Switch` - 開關
 
-### Layout Components (佈局組件)
-- `Layout` - 佈局容器
-- `Card` - 卡片
-- `Divider` - 分隔線
-
-### Feedback Components (反饋組件)
-- `Alert` - 警告提示
-- `Dialog` - 對話框
-- `Spinner` - 載入動畫
-- `Overlay` - 遮罩層
-
 ### Form Components (表單組件)
-- `Form` - 表單容器
 - `Select` - 下拉選單
 - `RadioGroup` - 單選按鈕組
+- `Checkbox` - 複選框 (支援 Indeterminate)
 - `Slider` - 滑桿
+
+### Feedback Components (反饋組件)
+- `Alert` - 警告提示 (Soft/Outline)
+- `Dialog` - 對話框 (Modal)
+- `Popover` - 氣泡彈出框
+- `Spinner` - 載入動畫
+- `Toast` - 浮動通知系統
+- `LoadingOverlay` - 全螢幕載入
+
+### Layout Components (佈局組件)
+- `Card` - 卡片容器
+- `Divider` - 分隔線
 
 ### Media Components (媒體組件)
 - `DropZone` - 拖放上傳區域
 - `ColorPalette` - 色彩選擇器
+- `Icons` - 統一圖示系統 (Lucide Style)
 
 ### Specialized Components (專用組件)
-- `CanvasAnnotation` - 畫布標註工具
+- *(計劃中)* `CanvasAnnotation` - 畫布標註工具
 
 ## 🎨 主題系統
 
