@@ -19,7 +19,6 @@
 ## 📁 目錄結構
 
 ```
-```
 chrome-extension-dev-kit/
 ├── README.md
 ├── package.json
